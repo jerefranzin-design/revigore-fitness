@@ -21,14 +21,10 @@ const on=tipo(d)==dia&&o&&h>=o[0]&&h<o[1];sol.style.opacity=on?1:0;if(on){const[
 const hora=()=>{const[d,h]=agora(),o=H[d],on=!!o&&h>=o[0]&&h<o[1];let s;if(on)s=`até as ${hh(o[1])} de hoje`;else if(o&&h<o[0])s=`abre hoje às ${hh(o[0])}`;else{let k=1;while(!H[(d+k)%7])k++;const n=(d+k)%7;s=(k==1?"abre amanhã":"abre na segunda")+" às "+hh(H[n][0])}
 const e=on?"Aberta agora":"Fechada agora";document.body.classList.toggle("on",on);$("[data-est]").textContent=e;$("[data-status]").textContent=s;$("[data-status2]").textContent=e+", "+s;dia??=tipo(d);desenha()};
 hora();setInterval(hora,6e4);$$(".abas button").forEach(b=>b.onclick=()=>{dia=b.dataset.dia;desenha()});
-// a frase: escolher um treino completa "Revigore ..." e a figura salta
-const op=$$(".ops button"),fr=$("[data-frase]"),re=(e,c)=>{e.classList.remove(c);void e.getBoundingClientRect();e.classList.add(c)};
-const poe=(b,mexe)=>{op.forEach(x=>x.setAttribute("aria-pressed",x==b));const{a,b:c}=b.dataset;$("[data-alvo]").textContent=a+".";$("[data-com]").textContent=c;fr.href=wa(`Olá! Vi o site da Revigore Fitness e quero revigorar ${a} com ${c}. Como funciona?`);if(mexe){re($("[data-alvo]"),"muda");re($(".pula"),"vai")}};
-op.forEach(b=>b.onclick=()=>poe(b,true));poe(op[0]);nova(fr);$(".pula").onclick=()=>re($(".pula"),"vai");
 // tocar na logo repete a abertura
 const lg=$(".topo__l");lg.onclick=()=>lg.getAnimations({subtree:true}).forEach(a=>{a.cancel();a.play()});
 new IntersectionObserver(([e])=>{nav.classList.toggle("s",!e.isIntersecting);$(".wa").classList.toggle("off",e.isIntersecting)},{rootMargin:"-70px 0px 0px"}).observe(lg);
 // cada bloco entra uma vez
 const calmo=matchMedia("(prefers-reduced-motion:reduce)").matches,conta=b=>{const n=+b.dataset.n,t0=performance.now(),q=t=>{const k=Math.min(1,Math.max(0,(t-t0)/900));b.textContent=(n*(1-(1-k)**3)).toFixed(1).replace(".",",");if(k<1)requestAnimationFrame(q)};requestAnimationFrame(q)};
-const olho=new IntersectionObserver(es=>es.forEach(({isIntersecting:v,target:e})=>{if(!v)return;olho.unobserve(e);e.classList.add("v");if(e.matches(".arco")){visto=true;desenha()}if(e.matches(".frase__n")&&!calmo)setTimeout(()=>re($(".pula"),"vai"),500);if(!calmo)e.querySelectorAll("[data-n]").forEach(conta)}),{threshold:.15,rootMargin:"0px 0px -5% 0px"});
+const olho=new IntersectionObserver(es=>es.forEach(({isIntersecting:v,target:e})=>{if(!v)return;olho.unobserve(e);e.classList.add("v");if(e.matches(".arco")){visto=true;desenha()}if(!calmo)e.querySelectorAll("[data-n]").forEach(conta)}),{threshold:.15,rootMargin:"0px 0px -5% 0px"});
 $$("[data-v]").forEach(e=>olho.observe(e));}
